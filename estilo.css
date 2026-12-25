@@ -71,3 +71,9 @@ details{margin-bottom:10px}summary{cursor:pointer;color:#e9c85a}
 
 #exercito button{padding:5px 9px;font-size:13px}
 #exercito .marcado{border-color:#e8c85a;background:#5a5a28}
+#abas{display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid #6a7150;padding-bottom:6px}
+.capa #abas button{flex:1;margin:0;padding:9px 4px;font-size:15px}
+.capa p.grade{display:flex;flex-wrap:wrap;gap:6px}
+.capa p.grade button{flex:1 1 140px;margin:0}
+.capa section[hidden]{display:none}
+.capa[data-aba="online"] label:has(#selIni),.capa[data-aba="online"] label:has(#selBandos),.capa[data-aba="online"] label:has(#selPers){display:none}
