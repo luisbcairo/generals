@@ -160,6 +160,7 @@ comecar=function(d){
  if(modo==='campanha')bioma='campo';
  if(modo==='historia')bioma=['campo','campo','campo','selva','deserto','neve'][cap];
  if(modo==='cidade'){$('selMapa').value='0';bioma='campo'}
+ if(modo==='historia')$('selMapa').value=String(MISSOES[missao].mapa);
  let volta=null;
  if(modo==='desafio'){const c=configDia();$('selFac').value=c.fac;$('selIni').value=c.ini;$('selMapa').value='5';$('selClima').value=c.clima;bioma=c.bioma;$('selPers').value='equilibrado';volta=Math.random;Math.random=c.r;d=1}
  if(arranjo!=='duelo'&&$('selMapa').value!=='5')$('selMapa').value='2';

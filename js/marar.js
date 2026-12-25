@@ -53,7 +53,7 @@ function sitioNaval(cx,cy){
  return margem;
 }
 // aviões: munição e rearmamento
-const baseAerea=e=>vivos(e.t,'pis').filter(p=>p.feito===1).sort((a,b)=>dist(e,a)-dist(e,b))[0];
+let baseAerea=e=>vivos(e.t,'pis').filter(p=>p.feito===1).sort((a,b)=>dist(e,a)-dist(e,b))[0];
 const _atira=atira;
 atira=function(e,a){const antes=e.cd;_atira(e,a);if(e.cd>antes){e.coice=.16;if(U[e.k]&&U[e.k].aviao)e.mun--}};
 const _passoUnidade2=passoUnidade;

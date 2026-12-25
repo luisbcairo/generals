@@ -32,7 +32,7 @@
  <div id="poderes"></div>
  <div id="toque"><button id="bArea">Selecionar área</button><button id="bSolta">Limpar seleção</button></div>
  <div id="replay" style="display:none"><button id="rPausa">Pausar</button><button id="rVel">Velocidade</button><input type="range" id="rBarra" min="0" max="1000" value="0" aria-label="Momento do replay"><span id="rTempo"></span><button id="rSair">Sair do replay</button></div>
- <div id="tut"><div id="tutTxt"></div><button id="bTut">Pular tutorial</button></div>
+ <div id="tut"><div id="tutTxt"></div><button id="bPular">Pular passo</button> <button id="bTut">Pular tutorial</button></div>
  <div class="capa" id="editor" style="display:none"><div>
   <h1>Editor de mapas</h1>
   <p><button data-pincel="1" class="ativo">Rocha</button><button data-pincel="2">Água</button><button data-pincel="0">Apagar</button><button id="bLimpar">Limpar</button> <label><input type="checkbox" id="oEsp" checked> Espelhar</label></p>
@@ -60,12 +60,14 @@
   <p><label>Cenário <select id="selBioma"><option value="campo">Campo</option><option value="neve">Neve</option><option value="deserto">Deserto</option><option value="selva">Selva</option></select></label>
   <label>Exércitos (escaramuça) <select id="selBandos"><option value="duelo">1 contra 1</option><option value="aliado">Você e um aliado contra 2</option><option value="tres">Três, todos contra todos</option><option value="quatro">Quatro, todos contra todos</option></select></label></p>
   <p><label>Estilo do adversário <select id="selPers"><option value="sorte">Sorteado</option><option value="equilibrado">Equilibrado</option><option value="agressivo">Agressivo</option><option value="defensivo">Defensivo</option><option value="economico">Economista</option></select></label>
-  <label>Mapa <select id="selMapa"><option value="0">Cordilheiras</option><option value="1">Rio com passagens</option><option value="2">Planalto rochoso</option><option value="3">Meu mapa (do editor)</option><option value="4">Estreito (mar e ponte)</option><option value="5">Aleatório</option></select></label></p>
+  <label>Mapa <select id="selMapa"><option value="0">Cordilheiras</option><option value="1">Rio com passagens</option><option value="2">Planalto rochoso</option><option value="3">Meu mapa (do editor)</option><option value="4">Estreito (mar e ponte)</option><option value="5">Aleatório</option><option value="6">Arquipélago</option></select></label></p>
   <details><summary>Controles</summary><p><b>Computador:</b> clique ou arraste para selecionar; botão direito ataca, coleta, constrói ou avança combatendo (Alt + botão direito só move). Ctrl ou Shift + número salva um grupo, o número o chama. Shift + botão direito enfileira ordens; clicar numa unidade sua manda escoltar. H mantém posição e P patrulha. Setas ou WASD movem a câmera e a roda do mouse aproxima. Segure a bolinha e arraste para andar pelo mapa.<br>
   <b>Toque:</b> toque numa unidade sua para selecionar, toque no destino para dar a ordem e arraste para mover a câmera. Use dois dedos para aproximar.</p></details>
   <p>Mar, pontes, florestas e morros mudam a tática: infantaria some nas matas, morros dão alcance e bombas derrubam pontes. Comece assim: o Coletor já busca minério. Selecione o Engenheiro, construa um Quartel e treine soldados. Faltando energia, erga um Gerador.</p>
   <p><button data-modo="livre" class="ativo">Escaramuça</button><button data-modo="campanha">Campanha</button><button data-modo="sobrevivencia">Sobrevivência</button><button data-modo="conquista">Conquista</button><button id="bEditor">Editor de mapas</button></p>
   <p><button id="bHistoria">Campanha com história</button><button id="bCidade">Defesa de cidade</button><button id="bDesafio">Desafio do dia</button><button id="bEnc">Enciclopédia</button></p>
+  <p><button id="bTutorial">Tutorial guiado</button><button id="bChefoes">Chefões</button><button id="bOps">Operações especiais</button><button id="bExercito">Meu exército</button></p>
+  <div id="chefoes" style="display:none"></div><div id="operacoes" style="display:none"></div><div id="exercito" style="display:none"></div>
   <details><summary>Multiplayer online (2 jogadores)</summary><p>Quem cria a sala escolhe mapa, cenário e clima acima. Cada um escolhe a própria facção.</p><p><button id="bCriar">Criar sala</button> <input id="codigo" maxlength="6" placeholder="CÓDIGO" aria-label="Código da sala"> <button id="bEntrar">Entrar na sala</button></p><p id="redeMsg"></p></details>
   <div id="campanha" style="display:none"></div>
   <div id="conquista" style="display:none"></div>
@@ -98,6 +100,9 @@
 <script src="js/clima.js"></script>
 <script src="js/modos.js"></script>
 <script src="js/rede.js"></script>
+<script src="js/frota.js"></script>
+<script src="js/chefes.js"></script>
+<script src="js/perfil.js"></script>
 <script src="js/inicio.js"></script>
 </body>
 </html>

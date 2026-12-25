@@ -64,3 +64,10 @@ details{margin-bottom:10px}summary{cursor:pointer;color:#e9c85a}
 .capa #encLista button{font-size:11px;padding:4px 7px;margin:0}
 #encCanvas{display:block;width:260px;height:220px;background:#232819;border-radius:6px}
 #codigo{width:110px;font:16px monospace;text-transform:uppercase;background:#2d3320;color:inherit;border:1px solid #6a7150;border-radius:4px;padding:6px}
+
+#exercito button{padding:5px 9px;font-size:13px}
+#exercito .marcado{border-color:#e8c85a;background:#5a5a28}
+#bPular{margin-top:6px;padding:4px 10px;font-size:12px}
+
+#exercito button{padding:5px 9px;font-size:13px}
+#exercito .marcado{border-color:#e8c85a;background:#5a5a28}

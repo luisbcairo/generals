@@ -28,6 +28,11 @@ O Coletor já busca minério. Selecione o Engenheiro, construa um Quartel, trein
 - **Modos:** escaramuça, campanha com 10 missões, campanha com história e escolhas, conquista de território, defesa de cidade, desafio do dia, sobrevivência e editor de mapas
 - **Exércitos:** 1 contra 1, com aliado do computador contra 2, ou 3 e 4 exércitos
 - **Cenários:** campo, neve (gelo que quebra), deserto e selva; chuva, neblina e tempestade
+- **Chefões:** trem blindado, fortaleza móvel e encouraçado (também na campanha com história)
+- **Operações especiais:** três missões de furtividade, com cones de visão
+- **Guerra no mar:** bancos de areia, arquipélago, porta-aviões, minas navais e sonar
+- **Meu exército:** cor, emblema e melhorias compradas com medalhas
+- **Tutorial guiado** para quem está começando
 - **Enciclopédia** com cada unidade e construção em 3D
 - **Forças:** infantaria, blindados, marinha (lancha, destróier, submarino, barcaça) e aviação (caça, bombardeiro)
 - **Terreno:** mar, pontes destrutíveis, florestas que escondem, morros que dão alcance, mapas aleatórios
