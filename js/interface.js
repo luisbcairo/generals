@@ -58,6 +58,7 @@ function em(px,py){
  const l=ents.filter(e=>enxerga(e)&&(perto(e.x,e.b?18:chaoY(e),e.y,e.r+5)||(e.b&&perto(e.x,0,e.y,e.r))));
  return l.find(e=>e.u)||l[0]||minas.find(m=>m.q>0&&perto(m.x,5,m.y,m.r));
 }
+function plantaMina(w){if(din[0]>=150&&visto[(w.y/T|0)*N+(w.x/T|0)]&&!bloqueado(w.x/T|0,w.y/T|0)&&vivos(0,'eng').some(e=>dist(e,w)<9*T)){din[0]-=150;armadilhas.push({x:w.x,y:w.y,t:0,vista:true});som('pronto')}else avisar('A mina precisa ficar perto de um Engenheiro')}
 function comando(px,py,soMover,fila){
  const w=solo(px,py),a=em(px,py);
  const p=sel.find(e=>e.b&&e.t===0&&B[e.k].faz);
@@ -93,7 +94,7 @@ hud.addEventListener('pointerup',ev=>{
  if(a.toque&&a.andou)return;
  const px=p.x,py=p.y;
  if(alvoPoder){const w=solo(px,py),k=alvoPoder;alvoPoder=null;
-  if(k!=='mina')usaPoder(0,k,w.x,w.y);else if(din[0]>=150&&visto[(w.y/T|0)*N+(w.x/T|0)]&&!bloqueado(w.x/T|0,w.y/T|0)&&vivos(0,'eng').some(e=>dist(e,w)<9*T)){din[0]-=150;armadilhas.push({x:w.x,y:w.y,t:0,vista:true});som('pronto')}else avisar('A mina precisa ficar perto de um Engenheiro');
+  if(k!=='mina')usaPoder(0,k,w.x,w.y);else plantaMina(w);
   painel();return}
  if(colocando){const w=solo(px,py);colocar(w.x,w.y);return}
  if(patrulhando){const w=solo(px,py);patrulha(w.x,w.y);patrulhando=false;painel();return}

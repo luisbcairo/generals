@@ -24,7 +24,7 @@ atira=function(e,a){
 const _ferir=ferir;
 ferir=function(a,dano,de){
  if(a.hp<=0||a.queda>0)return;const nv=a.hp;_ferir(a,dano,de);
- if(nv>0&&a.hp<=0){if(de.t!==a.t&&de.t>=0)ganhaXP(de.t,(a.b?(B[a.k].c||1500):(U[a.k].c||200))/100);aoMorrer(a)}
+ if(nv>0&&a.hp<=0){if(inimigo(de.t,a.t)&&de.t>=0)ganhaXP(de.t,(a.b?(B[a.k].c||1500):(U[a.k].c||200))/100);aoMorrer(a)}
 };
 const _passo=passo;
 passo=function(dt){
@@ -50,7 +50,7 @@ const _podeProduzir=podeProduzir;
 const UNICAS=['ati','bug','dro'];
 podeProduzir=(t,k)=>k==='her'?!vivos(t,'her').length&&!vivos(t,'qg').some(q=>q.fila.includes('her')):!UNICAS.includes(k)||FAC[fac[t]].so===k;
 const _montaTabelas=montaTabelas;
-montaTabelas=function(){_montaTabelas();for(const t of [0,1]){const h=HEROIS[fac[t]];Object.assign(UT[t].her,{n:h.n,dmg:h.dmg,alc:h.alc,rec:h.rec,area:h.area,hp:h.hp})}pesq.length=2};
+montaTabelas=function(){_montaTabelas();for(let t=0;t<fac.length;t++){const h=HEROIS[fac[t]];Object.assign(UT[t].her,{n:h.n,dmg:h.dmg,alc:h.alc,rec:h.rec,area:h.area,hp:h.hp})}pesq.length=fac.length};
 const _dispara=dispara;
 dispara=function(p,x,y){
  if(fac[p.t]!==2)return _dispara(p,x,y);
@@ -59,7 +59,7 @@ dispara=function(p,x,y){
 const _passoGolpes=passoGolpes;
 passoGolpes=function(dt){for(const s of golpes)if(s.emp&&s.em<=dt)for(const e of ents)if(e.t!==s.t&&!INFANTARIA.has(e.k)&&Math.hypot(e.x-s.x,e.y-s.y)<s.r)e.emp=s.emp;_passoGolpes(dt)};
 const _novo=novo;
-novo=function(){G=[novoG(),novoG()];revelar=[];alvoPoder=null;criaPontos();_novo();mapaOcup();visao()};
+novo=function(){G=fac.map(novoG);revelar=[];alvoPoder=null;criaPontos();_novo();mapaOcup();visao()};
 // ----- adversário usa as novidades -----
 const _pensaIA=pensaIA;
 pensaIA=function(){

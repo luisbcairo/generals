@@ -25,10 +25,13 @@ O Coletor já busca minério. Selecione o Engenheiro, construa um Quartel, trein
 
 ## O que há no jogo
 
-- **Modos:** escaramuça, campanha com 10 missões, conquista de território com veteranos, sobrevivência e editor de mapas
+- **Modos:** escaramuça, campanha com 10 missões, campanha com história e escolhas, conquista de território, defesa de cidade, desafio do dia, sobrevivência e editor de mapas
+- **Exércitos:** 1 contra 1, com aliado do computador contra 2, ou 3 e 4 exércitos
+- **Cenários:** campo, neve (gelo que quebra), deserto e selva; chuva, neblina e tempestade
+- **Enciclopédia** com cada unidade e construção em 3D
 - **Forças:** infantaria, blindados, marinha (lancha, destróier, submarino, barcaça) e aviação (caça, bombardeiro)
 - **Terreno:** mar, pontes destrutíveis, florestas que escondem, morros que dão alcance, mapas aleatórios
-- **Três facções**, heróis, patentes e poderes, quatro estilos de adversário
+- **Quatro facções** (a quarta só como adversário ou aliado), heróis, patentes e poderes, quatro estilos de adversário
 - **Ao fim:** estatísticas, gráfico, replay e conquistas
 
 | Ação | Controle |
@@ -38,3 +41,11 @@ O Coletor já busca minério. Selecione o Engenheiro, construa um Quartel, trein
 | Manter posição / patrulhar | H / P |
 
 No celular, use dois dedos para aproximar e o botão **Selecionar área** para pegar várias unidades.
+
+## Multiplayer (2 jogadores)
+
+1. Abra o jogo pelo site (GitHub Pages) nos dois computadores.
+2. Um jogador escolhe mapa, cenário e clima, abre **Multiplayer online** e clica em **Criar sala**.
+3. O outro digita o código de 6 caracteres e clica em **Entrar na sala**.
+
+A conexão usa o serviço público do PeerJS para os dois se encontrarem; redes corporativas podem bloquear. Partidas online não têm pausa sincronizada nem podem ser salvas.

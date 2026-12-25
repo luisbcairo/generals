@@ -57,3 +57,10 @@ details{margin-bottom:10px}summary{cursor:pointer;color:#e9c85a}
 .capa label{display:inline-block;max-width:100%}
 #poderes button{flex-shrink:0;min-height:0}
 .capa{background:#14170ff4}
+#historia,#ency{z-index:6;background:#14170f}
+#encCorpo{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.capa #encCorpo>div{margin:0;width:auto;flex:1;min-width:220px}
+#encLista{display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start;max-height:340px;overflow:auto}
+.capa #encLista button{font-size:11px;padding:4px 7px;margin:0}
+#encCanvas{display:block;width:260px;height:220px;background:#232819;border-radius:6px}
+#codigo{width:110px;font:16px monospace;text-transform:uppercase;background:#2d3320;color:inherit;border:1px solid #6a7150;border-radius:4px;padding:6px}

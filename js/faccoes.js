@@ -6,8 +6,8 @@ const FAC=[
 const UPG={bli:{n:'Blindagem',c:900,t:25},tel:{n:'Alcance',c:800,t:22},mun:{n:'Munição perfurante',c:1000,t:28}};
 let fac=[0,1],UT,pesq,golpes=[],mira=false,mapa=0,grupos={},ultTecla={};
 function montaTabelas(){
- UT=[0,1].map(t=>{const F=FAC[fac[t]],o={};for(const k in U){const d={...U[k]};d.hp=Math.round(d.hp*F.hp);d.c=Math.round(d.c*F.c/10)*10;d.t*=F.t;d.vel*=F.vel;if(d.alc)d.alc+=F.alc;o[k]=d}return o});
- pesq=[{},{}];
+ UT=fac.map((_,t)=>{const F=FAC[fac[t]],o={};for(const k in U){const d={...U[k]};d.hp=Math.round(d.hp*F.hp);d.c=Math.round(d.c*F.c/10)*10;d.t*=F.t;d.vel*=F.vel;if(d.alc)d.alc+=F.alc;o[k]=d}return o});
+ pesq=fac.map(()=>({}));
 }
 const item=(t,k)=>UT[t][k]||UPG[k];
 function pesquisa(t,k){
@@ -106,7 +106,7 @@ function anda(e,dt){
 const POSTO={tan:0,bug:0,fuz:1,fog:1,eng:2,col:2,hel:1,ati:2,art:3};
 function aplica(e,alvo,x,y,soMover){
  const d=UT[e.t][e.k];e.alvo=null;e.avanco=0;e.prox=null;e.patr=null;e.guia=null;e.mina=alvo&&alvo.mina?alvo:e.mina;
- if(alvo&&alvo.t===1&&d.dmg&&podeAtingir(e,alvo)){e.ordem='atacar';e.alvo=alvo;e.cam=null}
+ if(alvo&&inimigo(alvo.t,e.t)&&d.dmg&&podeAtingir(e,alvo)){e.ordem='atacar';e.alvo=alvo;e.cam=null}
  else if(alvo&&alvo.mina&&d.coleta){e.ordem='coletar';e.cam=null}
  else if(alvo&&alvo.t===0&&alvo.b&&d.obra){e.ordem='obra';e.alvo=alvo;e.cam=null}
  else if(alvo&&alvo.t===0&&alvo.u&&alvo!==e&&!soMover){e.ordem='escolta';e.guia=alvo;e.cam=null}
@@ -265,10 +265,10 @@ function pensaIA(){
 }
 function visao(){
  vis.fill(0);
- for(const e of ents)if(e.t===0&&e.hp>0){const r=def(e).vis,cx=e.x/T|0,cy=e.y/T|0;
+ for(const e of ents)if(!inimigo(e.t,0)&&e.hp>0){const r=def(e).vis,cx=e.x/T|0,cy=e.y/T|0;
   for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(x*x+y*y<=r*r){const X=cx+x,Y=cy+y;if(X>=0&&Y>=0&&X<N&&Y<N)vis[Y*N+X]=visto[Y*N+X]=1}}
 }
-let enxerga=e=>e.t===0||(e.b?visto:vis)[(e.y/T|0)*N+(e.x/T|0)];
+let enxerga=e=>!inimigo(e.t,0)||(e.b?visto:vis)[(e.y/T|0)*N+(e.x/T|0)];
 function passo(dt){
  relogio+=dt;alerta-=dt;mapaOcup();passoGolpes(dt);
  for(const e of ents){if(e.hp<=0)continue;e.cd-=dt;if(e.b)passoPredio(e,dt);else{passoUnidade(e,dt);destrava(e,dt);if(e.t===0)proximaOrdem(e)}}
@@ -280,7 +280,7 @@ function passo(dt){
  for(const t of tiros){if(t.a.hp>0&&!t.area){t.tx=t.a.x;t.ty=t.a.y}
   const dx=t.tx-t.x,dy=t.ty-t.y,d=Math.hypot(dx,dy),v=t.v*dt;
   if(d<=v){t.fim=1;
-   if(t.area){for(const o of ents)if(o.t!==t.de.t&&Math.hypot(o.x-t.tx,o.y-t.ty)<t.area+o.r)ferir(o,t.dano,t.de);fx.push({x:t.tx,y:t.ty,v:.35,m:'#fb5',r:t.area,cheio:1})}
+   if(t.area){for(const o of ents)if(inimigo(o.t,t.de.t)&&Math.hypot(o.x-t.tx,o.y-t.ty)<t.area+o.r)ferir(o,t.dano,t.de);fx.push({x:t.tx,y:t.ty,v:.35,m:'#fb5',r:t.area,cheio:1})}
    else ferir(t.a,t.dano,t.de)}
   else{t.x+=dx/d*v;t.y+=dy/d*v}}
  tiros=tiros.filter(t=>!t.fim);

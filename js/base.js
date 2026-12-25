@@ -44,6 +44,7 @@ function novo(){
 function unidade(k,t,x,y){const d=UT[t][k],e={id:uid++,k,t,x,y,hp:d.hp,max:d.hp,r:d.r,u:1,cd:0,ang:t?2.4:-.7,cam:null,alvo:null,ordem:'parado',carga:0,xp:0,nv:0};ents.push(e);return e}
 function predio(k,t,cx,cy,pronto){const d=B[k],e={carga:0,id:uid++,k,t,cx,cy,x:(cx+d.s/2)*T,y:(cy+d.s/2)*T,r:d.s*T/2,hp:pronto?d.hp:d.hp*.1,max:d.hp,b:1,feito:pronto?1:0,fila:[],prog:0,cd:0,xp:0,nv:0};ents.push(e);return e}
 const def=e=>e.b?B[e.k]:UT[e.t][e.k];
+let lado=[0,1,2,3];const inimigo=(a,b)=>lado[a]!==lado[b];
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const vivos=(t,k)=>ents.filter(e=>e.t===t&&e.hp>0&&(!k||e.k===k));
 const tem=(t,k)=>ents.some(e=>e.t===t&&e.k===k&&e.hp>0&&e.feito===1);

@@ -160,7 +160,7 @@ const marcaSocorro=new THREE.Group();cena.add(marcaSocorro);
 {const anel=new THREE.Mesh(new THREE.RingGeometry(130,142,48),new THREE.MeshBasicMaterial({color:'#7dffa0',transparent:true,opacity:.7,depthWrite:false}));anel.rotation.x=-Math.PI/2;anel.position.y=2;marcaSocorro.add(anel);
  const branco=new THREE.MeshBasicMaterial({color:'#f4f4ee'}),verm=new THREE.MeshBasicMaterial({color:'#d22'});caixa3(marcaSocorro,3,70,3,branco,0,35,0);caixa3(marcaSocorro,30,20,2,branco,17,60,0);caixa3(marcaSocorro,14,5,3,verm,17,60,0);caixa3(marcaSocorro,5,14,3,verm,17,60,0)}
 marcaSocorro.position.set(POSTO_SOCORRO.x,0,POSTO_SOCORRO.y);
-const temSocorro=()=>modo==='campanha'&&missao===7&&!replay;
+let temSocorro=()=>modo==='campanha'&&missao===7&&!replay;
 const _atualizaCena4=atualizaCena;
 atualizaCena=function(dt){_atualizaCena4(dt);marcaSocorro.visible=temSocorro()};
 const _desenha3=desenha;

@@ -25,11 +25,11 @@ function criaPontos(){
 let oculto=e=>e.u&&U[e.k].furtivo&&!(e.revelado>0)&&!e.detectado;
 function deteccao(){
  const det=ents.filter(e=>(def(e).det||e.k==='her')&&e.hp>0);
- for(const e of ents)if(e.u&&U[e.k].furtivo)e.detectado=det.some(d=>d.t!==e.t&&dist(d,e)<(def(d).det||5)*T)||ents.some(o=>o.t!==e.t&&dist(o,e)<2*T);
+ for(const e of ents)if(e.u&&U[e.k].furtivo)e.detectado=det.some(d=>inimigo(d.t,e.t)&&dist(d,e)<(def(d).det||5)*T)||ents.some(o=>inimigo(o.t,e.t)&&dist(o,e)<2*T);
  for(const m of armadilhas)m.vista=m.t===0||det.some(d=>d.t===0&&dist(d,m)<5*T);
 }
 // transporte e casas
-function cabe(c,e){return INFANTARIA.has(e.k)&&e.k!=='eng'&&c.t!==1-e.t&&(c.casa?(!c.bun||c.bun.t===e.t&&c.bun.dentro.length<5):(c.dentro||[]).length<U.apc.vagas)}
+function cabe(c,e){return INFANTARIA.has(e.k)&&e.k!=='eng'&&(c.t===undefined||!inimigo(c.t,e.t))&&(c.casa?(!c.bun||c.bun.t===e.t&&c.bun.dentro.length<5):(c.dentro||[]).length<U.apc.vagas)}
 function entra(e,c){
  let dono=c;
  if(c.casa){if(!c.bun){c.bun=predio('bun',e.t,c.cx,c.cy,true);c.bun.dentro=[];mapaOcup()}dono=c.bun}
@@ -56,15 +56,15 @@ function cura(e,dt){
 function passoMapa(dt){
  for(const p of pontos){
   if(p.casa){if(p.bun&&p.bun.hp<=0)p.bun=null;continue}
-  const q=[0,0];for(const e of ents)if(e.u&&!U[e.k].voa&&e.hp>0&&dist(e,p)<p.r)q[e.t]++;
-  const t=q[0]&&!q[1]?0:q[1]&&!q[0]?1:-1;
+  const q=fac.map(()=>0);for(const e of ents)if(e.u&&!U[e.k].voa&&e.hp>0&&dist(e,p)<p.r)q[e.t]++;
+  const presentes=q.map((n,i)=>n?i:-1).filter(i=>i>=0),t=presentes.length&&presentes.every(i=>!inimigo(i,presentes[0]))?presentes[0]:-1;
   if(t>=0&&t!==p.dono){if(p.tomando!==t){p.tomando=t;p.prog=0}p.prog+=dt/6;if(p.prog>=1){p.dono=t;p.prog=0;if(t===0){avisar('Posto capturado: +8 créditos por segundo');som('pronto')}else avisar('O inimigo capturou um posto')}}
   else p.prog=Math.max(0,p.prog-dt/6);
   if(p.dono>=0)din[p.dono]+=8*dt*(p.dono?DIF[dif].renda:1);
  }
  for(const m of armadilhas){
-  const v=ents.find(e=>e.u&&e.t!==m.t&&!U[e.k].voa&&e.hp>0&&dist(e,m)<24);
-  if(v){m.fim=1;for(const o of ents)if(o.t!==m.t&&dist(o,m)<50+o.r)ferir(o,220,{t:m.t,xp:0,nv:0,hp:0});fx.push({x:m.x,y:m.y,v:.35,m:'#fb5',r:42,cheio:1})}
+  const v=ents.find(e=>e.u&&inimigo(e.t,m.t)&&!U[e.k].voa&&e.hp>0&&dist(e,m)<24);
+  if(v){m.fim=1;for(const o of ents)if(inimigo(o.t,m.t)&&dist(o,m)<50+o.r)ferir(o,220,{t:m.t,xp:0,nv:0,hp:0});fx.push({x:m.x,y:m.y,v:.35,m:'#fb5',r:42,cheio:1})}
  }
  armadilhas=armadilhas.filter(m=>!m.fim);
 }

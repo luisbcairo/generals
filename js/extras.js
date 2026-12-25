@@ -3,11 +3,11 @@
 const CEL=128,LADO=W/CEL;let baldes=[];
 function montaBaldes(){baldes=Array.from({length:LADO*LADO},()=>[]);for(const e of ents)if(e.hp>0){const x=Math.max(0,Math.min(LADO-1,e.x/CEL|0)),y=Math.max(0,Math.min(LADO-1,e.y/CEL|0));baldes[y*LADO+x].push(e)}}
 procura=(e,alc)=>{let m=null,md=alc;const R=alc+50,x0=Math.max(0,(e.x-R)/CEL|0),x1=Math.min(LADO-1,(e.x+R)/CEL|0),y0=Math.max(0,(e.y-R)/CEL|0),y1=Math.min(LADO-1,(e.y+R)/CEL|0);
- for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const l=baldes[y*LADO+x];if(l)for(const o of l)if(o.t!==e.t&&o.hp>0){const d=raio(e,o);if(d<md&&!(o.k==='mur'&&d>alc*.4)&&!oculto(o)&&podeAtingir(e,o)){md=d;m=o}}}
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const l=baldes[y*LADO+x];if(l)for(const o of l)if(inimigo(o.t,e.t)&&o.hp>0){const d=raio(e,o);if(d<md&&!(o.k==='mur'&&d>alc*.4)&&!oculto(o)&&podeAtingir(e,o)){md=d;m=o}}}
  return m};
 // florestas escondem a infantaria
 const _deteccao=deteccao;
-deteccao=function(){_deteccao();for(const e of ents)if(e.u&&INFANTARIA.has(e.k))e.mata=naMata(e)&&!ents.some(o=>o.t!==e.t&&o.hp>0&&Math.abs(o.x-e.x)<4*T&&Math.abs(o.y-e.y)<4*T)};
+deteccao=function(){_deteccao();for(const e of ents)if(e.u&&INFANTARIA.has(e.k))e.mata=naMata(e)&&!ents.some(o=>inimigo(o.t,e.t)&&o.hp>0&&Math.abs(o.x-e.x)<4*T&&Math.abs(o.y-e.y)<4*T)};
 const _oculto=oculto;
 oculto=e=>!!_oculto(e)||!!(e.u&&e.mata&&!(e.revelado>0));
 // cobertura: mata, muros, rochas e posição defensiva
