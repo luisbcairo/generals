@@ -1,0 +1,59 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#14170f;color:#e8e6d8;font:13px/1.35 system-ui,sans-serif}
+body{display:flex;flex-direction:column;user-select:none;-webkit-user-select:none}
+#topo{display:flex;gap:14px;align-items:center;padding:6px 10px;background:#22261a;border-bottom:1px solid #454b33;flex-wrap:wrap}
+#topo b{color:#e9c85a}
+#tela{flex:1;min-height:0;position:relative}
+canvas{display:block;touch-action:none}
+#jogo,#hud{position:absolute;inset:0;width:100%;height:100%}#hud{cursor:crosshair}
+#botoes button{display:flex;align-items:center;gap:6px;position:relative;padding:3px 22px 3px 4px}
+#botoes img{width:40px;height:40px}
+#botoes kbd{position:absolute;top:2px;right:4px;font:10px monospace;color:#9aa07c}
+#dica{color:#9fc4d8;min-height:17px}
+#tut{display:none;position:absolute;left:8px;top:8px;max-width:240px;background:#000c;border:1px solid #6a7150;border-radius:6px;padding:8px 10px}
+#tut button{margin-top:6px;font-size:11px}
+#base{display:flex;gap:8px;padding:8px;background:#22261a;border-top:1px solid #454b33;height:158px}
+#mini{width:116px;height:116px;border:1px solid #6a7150;flex:none}
+#painel{flex:1;min-width:0;overflow:auto}
+#info{margin-bottom:6px;color:#c9c7b4}
+#botoes{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:inherit;background:#39402a;border:1px solid #6a7150;border-radius:4px;padding:5px 9px;cursor:pointer;text-align:left}
+button:hover{background:#4a5334}
+button:disabled{opacity:.45;cursor:default}
+button small{display:block;color:#e9c85a}
+#aviso{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#000b;padding:5px 12px;border-radius:4px;pointer-events:none;display:none;white-space:nowrap}
+.capa{position:absolute;inset:0;background:#14170fcc;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.capa div{max-width:520px;margin:auto}
+.capa h1{font-size:30px;color:#e9c85a;margin-bottom:8px}
+.capa p{margin-bottom:10px}
+.capa select{font:inherit;color:inherit;background:#2d3320;border:1px solid #6a7150;border-radius:4px;padding:4px;max-width:100%}
+.capa button{font-size:16px;padding:9px 18px;margin-right:6px}
+
+#poderes{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;gap:3px;width:178px;max-height:calc(100% - 12px);overflow:auto;background:#000a;border:1px solid #6a7150;border-radius:6px;padding:6px;font-size:11px}
+#poderes button{padding:3px 6px}#poderes button.tem{border-color:#e9c85a}
+#objetivo{display:none;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#000c;border:1px solid #e9c85a;border-radius:6px;padding:5px 12px;max-width:90%;text-align:center}
+.capa button.ativo{border-color:#e9c85a;background:#5a5a2a}
+.capa #campanha button{display:block;width:100%;margin:4px 0;font-size:13px}
+#grade{width:min(384px,80vw);height:auto;touch-action:none;cursor:crosshair}
+@media(max-width:640px){#poderes{width:118px;font-size:10px;max-height:45%}}
+#editor,#menu{z-index:5}
+#editor{background:#14170ffa}
+#grade{width:min(384px,80vw,44vh)}
+#base{height:166px}
+#botoes{gap:4px}#botoes img{width:32px;height:32px}#botoes button{padding:2px 20px 2px 3px;font-size:12px;line-height:1.2}
+#conquista #regioes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0}
+#conquista #regioes button,#conquista>button{font-size:12px;padding:6px;margin:0;text-align:center}
+.capa button.meu{background:#2f5a86;opacity:1}
+#trofeus div{opacity:.6;font-size:12px}#trofeus div.meu{opacity:1;color:#e9c85a}
+#graf{max-width:100%}
+details{margin-bottom:10px}summary{cursor:pointer;color:#e9c85a}
+#toque{display:none;position:absolute;left:6px;bottom:44px;gap:6px}#toque button.ativo{background:#6a6a2a;border-color:#e9c85a}
+@media(pointer:coarse){#toque{display:flex}button{min-height:34px}}
+#replay{position:absolute;left:8px;right:8px;bottom:8px;gap:8px;align-items:center;background:#000c;border:1px solid #6a7150;border-radius:6px;padding:6px;flex-wrap:wrap;z-index:4}
+#rBarra{flex:1;min-width:100px}
+@media(max-width:640px){#topo{gap:6px;padding:4px 6px;font-size:11px}#topo button{padding:3px 6px;min-height:28px}#base{height:150px;padding:5px;gap:5px}#mini{width:90px;height:90px}}
+.capa{z-index:5;align-items:flex-start}
+.capa>div{width:100%;min-width:0;margin:auto}
+.capa label{display:inline-block;max-width:100%}
+#poderes button{flex-shrink:0;min-height:0}
+.capa{background:#14170ff4}
